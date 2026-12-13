@@ -1,0 +1,202 @@
+@import 'tailwindcss';
+@import './animations.css';
+
+/*
+ * Earth & Energy design system.
+ * Forest green carries the brand, solar gold marks solar, water blue marks water.
+ * Warm ivory and white are the working backgrounds.
+ */
+@theme {
+  /* Brand */
+  --color-forest: #103d32;
+  --color-forest-700: #0c3128;
+  --color-forest-900: #0a2820;
+  --color-forest-950: #071d17;
+  --color-leaf: #2d6a52;
+  --color-leaf-50: #e8f0ec;
+
+  /* Solar */
+  --color-gold: #d8a83d;
+  --color-gold-50: #f8efd9;
+  --color-gold-200: #ecd193;
+  /* Text-safe gold for light backgrounds (AA on ivory and white). */
+  --color-gold-700: #8a6410;
+
+  /* Water */
+  --color-water: #167ba7;
+  --color-water-50: #e5f1f7;
+  /* Text-safe blue for light backgrounds. */
+  --color-water-700: #0f5d80;
+
+  /* Neutrals */
+  --color-ivory: #f4f1e8;
+  --color-ivory-200: #ebe6d8;
+  --color-ink: #202a25;
+  /* #64748B deepened slightly so body copy passes WCAG AA on ivory as well as white. */
+  --color-muted: #586577;
+  --color-line: #e2e8e4;
+  --color-line-strong: #cfd8d2;
+
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Manrope Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+
+  --shadow-soft: 0 1px 2px rgb(16 61 50 / 0.04), 0 8px 24px -16px rgb(16 61 50 / 0.22);
+  --shadow-lift: 0 2px 6px rgb(16 61 50 / 0.06), 0 24px 48px -28px rgb(16 61 50 / 0.4);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    @apply bg-ivory font-sans text-ink antialiased;
+    font-size: clamp(0.98rem, 0.95rem + 0.12vw, 1.0625rem);
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-ink;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: clamp(2rem, 1.55rem + 1.9vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+  h2 {
+    font-size: clamp(1.6rem, 1.35rem + 1vw, 2.35rem);
+    font-weight: 700;
+    line-height: 1.14;
+    letter-spacing: -0.028em;
+  }
+  h3 {
+    font-size: clamp(1.08rem, 1.04rem + 0.2vw, 1.22rem);
+    font-weight: 650;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-water);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+  ::selection {
+    background: var(--color-gold-200);
+    color: var(--color-forest-950);
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+  dialog::backdrop {
+    background: rgb(7 29 23 / 0.6);
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-10;
+  }
+  .section {
+    padding-block: clamp(3.25rem, 2.4rem + 3.4vw, 5.5rem);
+  }
+  .section-tight {
+    padding-block: clamp(2.5rem, 2rem + 2vw, 3.75rem);
+  }
+
+  /* Editorial label: "01 / SOLAR ENERGY" with a short rule. */
+  .eyebrow {
+    @apply inline-flex items-center gap-3 font-sans text-[0.74rem] font-semibold uppercase tracking-[0.2em] text-forest;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply h-px w-8 bg-current opacity-60;
+  }
+  .eyebrow-solar {
+    @apply text-gold-700;
+  }
+  .eyebrow-water {
+    @apply text-water-700;
+  }
+  .eyebrow-light {
+    @apply text-white/85;
+  }
+  .eyebrow-plain::before {
+    display: none;
+  }
+
+  .lead {
+    font-size: clamp(1.02rem, 0.98rem + 0.25vw, 1.15rem);
+    line-height: 1.6;
+    @apply text-muted;
+  }
+
+  /* Hairline rule with a short solar/water accent at its start. */
+  .rule {
+    @apply relative h-px w-full bg-line;
+  }
+  .rule::before {
+    content: '';
+    @apply absolute top-0 left-0 h-px w-16 bg-forest;
+  }
+
+  /* Small "Representative image" disclosure for stock photography. */
+  .photo-note {
+    @apply pointer-events-none absolute rounded-sm bg-black/45 px-2 py-0.5 text-[0.66rem] font-medium tracking-wide text-white/90;
+  }
+
+  /* Text link with an arrow that slides on hover. */
+  .arrow-link {
+    @apply inline-flex items-center gap-2 font-semibold underline-offset-4 transition-colors hover:underline;
+  }
+
+  .prose-legal h2 {
+    @apply mt-10 mb-3 text-xl;
+  }
+  .prose-legal p,
+  .prose-legal li {
+    @apply text-[1rem] leading-7 text-ink/85;
+  }
+  .prose-legal p + p {
+    @apply mt-3;
+  }
+  .prose-legal ul {
+    @apply mt-3 list-disc space-y-1.5 pl-5;
+  }
+  .prose-legal a {
+    @apply font-medium text-leaf underline underline-offset-2 hover:text-forest;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-sm font-semibold text-ink;
+  }
+  .field {
+    @apply block w-full rounded-[var(--radius-sm)] border border-line-strong bg-white px-3.5 py-2.5 text-[0.975rem] text-ink transition-colors placeholder:text-muted/75 hover:border-forest/40 focus:border-forest focus:outline-none focus:ring-3 focus:ring-forest/15;
+    min-height: 2.875rem;
+  }
+  .field[aria-invalid='true'] {
+    @apply border-red-700 focus:border-red-700 focus:ring-red-700/15;
+  }
+  .field-error {
+    @apply mt-1.5 flex items-start gap-1.5 text-sm font-medium text-red-700;
+  }
+}

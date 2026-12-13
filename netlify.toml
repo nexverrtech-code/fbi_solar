@@ -1,0 +1,10 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Prerendered pages are served as clean URLs (/about -> about.html).
+# Unknown URLs get dist/404.html with HTTP status 404 automatically.
+# Security and cache headers live in public/_headers.

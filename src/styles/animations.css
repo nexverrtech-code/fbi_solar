@@ -1,0 +1,87 @@
+/* Small, purposeful CSS motion. Motion for React handles menus, dropdowns and scroll reveals. */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Photo reveal: a gentle wipe from the bottom edge. */
+@keyframes photo-reveal {
+  from {
+    clip-path: inset(18% 0 0 0);
+    opacity: 0.4;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 420ms var(--ease-out-soft) both;
+}
+.animate-photo {
+  animation: photo-reveal 640ms var(--ease-out-soft) both;
+}
+.delay-1 {
+  animation-delay: 80ms;
+}
+.delay-2 {
+  animation-delay: 160ms;
+}
+.delay-3 {
+  animation-delay: 240ms;
+}
+
+/* Directional arrow used in buttons and links. */
+.arrow {
+  transition: transform 220ms var(--ease-out-soft);
+}
+.group:hover .arrow,
+.group:focus-visible .arrow {
+  transform: translateX(3px);
+}
+.group:hover .arrow-diag,
+.group:focus-visible .arrow-diag {
+  transform: translate(2px, -2px);
+}
+
+/* Slow zoom on photographs inside a hovered card or panel. */
+.zoom-img {
+  transition: transform 700ms var(--ease-out-soft);
+}
+@media (hover: hover) {
+  .group:hover .zoom-img {
+    transform: scale(1.04);
+  }
+}
+.group:focus-within .zoom-img {
+  transform: scale(1.04);
+}
+
+/* Hero panels: width eases between the resting and expanded states. */
+.hero-panel {
+  transition: flex-grow 500ms var(--ease-out-soft);
+}
+
+/* Crossfading stacked images. */
+.crossfade {
+  transition: opacity 450ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
