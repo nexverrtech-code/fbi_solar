@@ -129,6 +129,13 @@ Unknown URLs receive `dist/404.html` with a real HTTP 404 status.
 Framework preset: *None*. Build command `npm run build`, output directory `dist`, and set
 `NODE_VERSION=22` plus the `VITE_*` variables. `public/_headers` is applied automatically.
 
+### Cloudflare Workers (static assets)
+`wrangler.jsonc` is included. Build command `npm run build`, deploy command `npx wrangler deploy`.
+Set the `VITE_*` variables as **build** variables. The config serves `dist` with clean URLs,
+`dist/404.html` as a real 404, and `public/_headers` for security and cache headers. Keep the
+file in the repository: without it, `wrangler deploy` auto-configures the project with the
+Cloudflare Vite plugin, which breaks the prerender step (`Cannot find module dist-ssr/entry-server.js`).
+
 ### Vercel
 `vercel.json` is included (clean URLs, no trailing slash, the same security headers). Framework
 preset *Other*, output directory `dist`.

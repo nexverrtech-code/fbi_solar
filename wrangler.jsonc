@@ -1,0 +1,15 @@
+// Cloudflare Workers deployment: serves the prerendered static site in ./dist.
+// Having this file stops `wrangler deploy` from auto-configuring the project
+// (which adds the Cloudflare Vite plugin and breaks the SSR prerender step).
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "fbi-solar",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./dist",
+    // /about serves about.html, /solar/residential serves solar/residential.html
+    "html_handling": "auto-trailing-slash",
+    // Unknown URLs get dist/404.html with a real 404 status (not the home page).
+    "not_found_handling": "404-page"
+  }
+}
